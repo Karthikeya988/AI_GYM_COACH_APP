@@ -1,0 +1,24 @@
+#python
+__pycache__/
+*.pyc
+
+
+
+
+#virtual environment
+venv/
+.venv/
+.env
+.env.*
+
+
+
+#os files
+.DS_Store
+Thumbs.db
+
+#database
+Main App/data.db
+
+#logs
+*.log
