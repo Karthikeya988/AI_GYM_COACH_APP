@@ -137,39 +137,35 @@ def main():
 
             
 
-            if exercise=="Squats":
-                st.subheader(f"{exercise} metrics")
-                st.metric("Knee Angle",f"{st.session_state.get("knee_angle")}")
-                st.metric("Back Angle",f"{st.session_state.get("back_angle")}")
-                st.metric("Depth Status",f"{st.session_state.get("depth_status")}")
+            if exercise == "Squats":
+                st.subheader("Squat Metrics")
+                st.metric("Knee Angle", f"{st.session_state.knee_angle}°")
+                st.metric("Back Angle", f"{st.session_state.back_angle}°")
+                st.metric("Depth Status", st.session_state.depth_status)
 
+            elif exercise == "Push-ups":
+                st.subheader("Push-up Metrics")
+                st.metric("Elbow Angle", f"{st.session_state.elbow_angle}°")
+                st.metric("Body Alignment", st.session_state.body_alignment)
+                st.metric("Hip Position", st.session_state.hip_status)
 
-            if exercise=="Push-ups":
-                st.subheader(f"{exercise} metrics")
-                st.metric("Elbow Angle",f"{st.session_state.get("elbow_angle")}")
-                st.metric("Body Alignment",f"{st.session_state.get("body_alignment")}")
-                st.metric("Hip Position",f"{st.session_state.get("hip_status")}")
+            elif exercise == "Biceps Curls (Dumbbell)":
+                st.subheader("Curl Metrics")
+                st.metric("Elbow Angle", f"{st.session_state.elbow_angle}°")
+                st.metric("Shoulder Stability", st.session_state.shoulder_status)
+                st.metric("Swing Detection", st.session_state.swing_status)
 
-            if exercise=="Biceps Curls (Dumbbell)":
-                st.subheader(f"{exercise} metrics")
-                st.metric("Elbow Angle",f"{st.session_state.get("elbow_angle")}")
-                st.metric("Shoulder Stability",f"{st.session_state.get("shoulder_status")}")
-                st.metric("Swing Detection",f"{st.session_state.get("swing_status")}")
+            elif exercise == "Shoulder Press":
+                st.subheader("Shoulder Press Metrics")
+                st.metric("Elbow Angle", f"{st.session_state.elbow_angle}°")
+                st.metric("Arm Extension", st.session_state.extension_status)
+                st.metric("Back Arch", st.session_state.back_arch_status)
 
-
-            if exercise=="Shoulder Press":
-                st.subheader(f"{exercise} metrics")
-                st.metric("Elbow Angle",f"{st.session_state.get("elbow_angle")}")
-                st.metric("Arm Extension",f"{st.session_state.get("extension_status")}")
-                st.metric("Back Arch",f"{st.session_state.get("back_arch_status")}")
-
-
-
-            if exercise=="Lunges":
-                st.subheader(f"{exercise} metrics")
-                st.metric("Front Knee Angle",f"{st.session_state.get("front_knee_angle")}")
-                st.metric("Torso Angle",f"{st.session_state.get("torso_angle")}")
-                st.metric("Balance Status",f"{st.session_state.get("balance_status")}")
+            elif exercise == "Lunges":
+                st.subheader("Lunge Metrics")
+                st.metric("Front Knee Angle", f"{st.session_state.front_knee_angle}°")
+                st.metric("Torso Angle", f"{st.session_state.torso_angle}°")
+                st.metric("Balance Status", st.session_state.balance_status)
 
     st.title("AI Real-time GYM Coach")
     st.markdown("### Real-time pose detection with proactive AI voice coaching")
