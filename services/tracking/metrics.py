@@ -23,7 +23,7 @@ def sync_metrics_update(context):
     if not latest_metrics:
         return
 
-    reps=latest_metrics.get("reps")
+    reps=latest_metrics.get("reps") or 0
     st.session_state.reps=reps
     fields=METRICS_FIELDS.get(exercise)
 
