@@ -88,12 +88,13 @@ class VoicePipeline:
         return voice,text
 
 
+
 def autoplay_audio(audio_bytes):
     if not audio_bytes:
         return
-    st.markdown("<styles>[data-testid='stAudio'] {display:none;}</styles>",unsafe_allow_html=True)
+    
+    st.markdown("<style>[data-testid='stAudio'] {display: none;}</style>", unsafe_allow_html=True)
+    
     st.audio(audio_bytes, format="audio/mp3", autoplay=True)
-
-
 
 
