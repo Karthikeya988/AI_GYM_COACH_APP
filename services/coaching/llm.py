@@ -21,7 +21,7 @@ class LLMCoach:
 
         ]
         response=self.client.chat.completions.create(
-            model="openai/gpt-oss-20b",
+            model="llama-3.1-8b-instant",
             messages=messages,
             temperature=0.4
 
