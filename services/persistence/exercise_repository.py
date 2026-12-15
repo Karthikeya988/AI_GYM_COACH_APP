@@ -1,4 +1,6 @@
 import sqlite3
+import os
+import tempfile
 import streamlit as st
 from pathlib import Path
 
@@ -67,7 +69,7 @@ def add_exercise(user_id,exercise_name,reps,sets,time):
     with conn:
         existing=conn.execute("""
                     SELECT * FROM exercises 
-                    WHERE user_id=? AND exercise_name=? AND Date('created_at')=Date('now')
+                    WHERE user_id=? AND exercise_name=? AND Date(created_at)=Date('now')
 
 
                 """,(user_id,exercise_name)).fetchone()
@@ -93,10 +95,4 @@ def get_users_exercises(user_id):
                 SELECT * FROM exercises
                 WHERE user_id=?
          """,(user_id,)).fetchall()
-
-
-
-
-
-
 
