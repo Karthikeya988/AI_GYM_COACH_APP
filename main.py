@@ -73,8 +73,8 @@ def main():
 
             if start_session_button:
                  st.session_state.exercise_type=plan_exercise
-                 st.session_state.target_sets=plan_sets
-                 st.session_state.reps_per_set=plan_reps
+                 st.session_state.target_sets=int(plan_sets)
+                 st.session_state.reps_per_set=int(plan_reps)
                  st.session_state.reps=0
                  st.session_state.workout_started=True
                  st.session_state.set_cycle_started_at=time.time()
@@ -90,7 +90,7 @@ def main():
                     if result:
                         st.session_state.audio_to_play,st.session_state.coach_feedback=result
                  st.session_state.last_notified_sets_completed=0
-                 st.session_state.last_notified_workout_completed=False
+                 st.session_state.last_notified_workout_complete=False
                  st.rerun()
 
         else:
